@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechFix - Tentang Kami</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="sticky-top shadow-sm">
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-custom py-2">
+            <div class="container-fluid px-4">
+                <a class="navbar-brand fw-bold fs-4" href="index.html"><i class="bi bi-gear-fill me-2"></i>TechFix</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto ms-3">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                        <li class="nav-item"><a class="nav-link" href="layanan-harga.html">Layanan & Harga</a></li>
+                        <li class="nav-item"><a class="nav-link" href="pesan-perbaikan.html">Pesan Perbaikan</a></li>
+                        <li class="nav-item"><a class="nav-link" href="cek-status.html">Cek Status Perbaikan</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="tentang-kami.html">Tentang Kami</a></li>
+                    </ul>
+                    <button class="btn btn-primary btn-sm px-4" type="button">Masuk Akun</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container py-5">
+        <section class="row align-items-center g-5 mb-5">
+            <div class="col-md-6">
+                <h2 class="fw-bold text-dark mb-3">Cerita Di Balik TechFix</h2>
+                <p class="text-secondary">TechFix didirikan pada tahun 2026 berawal dari keresahan kami yang sering dapet harga servis gadget 'tembakan' alias gak transparan. Dari situ, kami punya visi buat ngediriin pusat perbaikan gadget yang jujur, transparan, dan ditangani langsung sama teknisi bersertifikat[cite: 6].</p>
+                <p class="text-secondary">Bagi kami, gadget lo bukan cuma sekadar barang elektronik, tapi alat penting buat kerja, kuliah, dan komunikasi sehari-hari. Makanya, kami selalu komitmen ngasih pengerjaan yang sat-set tanpa ngurang-ngurangin kualitas suku cadang.</p>
+            </div>
+            <div class="col-md-6">
+                <div class="p-5 border rounded text-center shadow-sm bg-white">
+                    <i class="bi bi-buildings-fill text-primary mb-3" style="font-size: 5rem;"></i>
+                    <h5 class="fw-bold">Pusat Workshop Utama</h5>
+                    <p class="text-muted small">Jl. UIN Ar-Raniry, Kopelma Darussalam, Banda Aceh</p>
+                    <p class="text-secondary small bg-light p-2 rounded">
+                        <i class="bi bi-clock me-1"></i> <strong>Jam Operasional:</strong><br>
+                        Senin - Sabtu (09.00 - 21.00 WIB)<br>
+                        <span class="text-danger">*Jumat Istirahat Pas Dzuhur</span>
+                    </p>
+                    <button class="btn btn-sm btn-primary px-4 fw-semibold" onclick="bukaPeta()">Buka Google Maps</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="text-center py-3 border-top bg-light">
+        <div class="container text-secondary small">
+            &copy; 2026 TechFix Workshop. Hak Cipta Dilindungi.
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Fungsi interaktif buat maps lokal workshop
+        function bukaPeta() {
+            console.log("Mengarahkan user ke lokasi koordinat Kopelma Darussalam...");
+            alert("Membuka Google Maps menuju Workshop TechFix di Darussalam, Banda Aceh.");
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+/* ==========================================================================
+   DOKUMENTASI KUSTOMISASI CSS - UTS PEMROGRAMAN WEB (SEMESTER II)
+   Topik: Website Jasa Reparasi Gadget "TechFix"
+   
+   Catatan Struktur Semantik:
+   - Menggunakan CSS Variables (:root) untuk mempermudah manajemen rumpun warna 
+     utama (primary) dan sekunder (secondary) sesuai standar efisiensi kode.
+   - Penamaan kelas (class) disesuaikan agar tidak bentrok dengan framework Bootstrap 5.
+   ==========================================================================
+*/
+
+:root {
+    --primary-dark: #1e3a47;      /* Warna navy khas bengkel teknologi pro */
+    --secondary-blue: #3b82f6;    /* Warna aksen buat button */
+    --light-bg: #f8fafc;          /* Abu-abu super soft biar gak silau */
+    --accent-orange: #fef3e7;     /* Background warm buat form input */
+}
+
+body {
+    background-color: var(--light-bg);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #334155;
+}
+
+/* Kustomisasi Navigasi Navbar */
+.navbar-custom {
+    background-color: var(--primary-dark) !important;
+}
+
+.navbar-custom .nav-link {
+    color: #cbd5e1 !important;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.navbar-custom .nav-link:hover {
+    color: #ffffff !important;
+    transform: translateY(-1px);
+}
+
+.navbar-custom .nav-link.active {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+}
+
+/* Kustomisasi Komponen Card & Badge Status */
+.service-card {
+    background-color: #dbeafe;
+    border: 1px solid #93c5fd;
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.hero-box {
+    background-color: #e2f1ff;
+    border-radius: 12px;
+    border: 1px solid #93c5fd;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+/* Custom Badges buat Halaman Cek Status */
+.badge-proses { background-color: #3b82f6; color: #fff; }
+.badge-suku-cadang { background-color: #f59e0b; color: #1e293b; }
+.badge-pickup { background-color: #10b981; color: #fff; }
+.badge-ditolak { background-color: #ef4444; color: #fff; }
+
+footer {
+    background-color: #f1f5f9;
+    color: #64748b;
+}

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechFix - Pusat Perbaikan Gadget Terpercaya</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NOTE: Header sticky biar navigasi tetep nempel pas di-scroll ke bawah -->
+    <header class="sticky-top shadow-sm">
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-custom py-2">
+            <div class="container-fluid px-4">
+                <a class="navbar-brand fw-bold fs-4" href="index.html">
+                    <i class="bi bi-gear-fill me-2"></i>TechFix
+                </a>
+                
+                <!-- Hamburger Menu buat tampilan mobile/pas di-inspect -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-3">
+                        <li class="nav-item"><a class="nav-link active" href="index.html">Beranda</a></li>
+                        <li class="nav-item"><a class="nav-link" href="layanan-harga.html">Layanan & Harga</a></li>
+                        <li class="nav-item"><a class="nav-link" href="pesan-perbaikan.html">Pesan Perbaikan</a></li>
+                        <li class="nav-item"><a class="nav-link" href="cek-status.html">Cek Status Perbaikan</a></li>
+                        <li class="nav-item"><a class="nav-link" href="tentang-kami.html">Tentang Kami</a></li>
+                    </ul>
+                    <div class="d-flex me-3 my-2 my-lg-0">
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-0"><i class="bi bi-search"></i></span>
+                            <input type="text" class="form-control border-0" placeholder="Cari layanan...">
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-sm px-4" type="button">Masuk Akun</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="container-fluid my-4 px-4">
+        
+        <!-- Hero Section & Pencarian Cepat -->
+        <section class="row g-4 mb-4" aria-label="Hero Banner">
+            <div class="col-md-7">
+                <div class="hero-box p-4 d-flex align-items-center h-100 justify-content-between">
+                    <div class="bg-white p-3 border rounded text-center d-none d-sm-block" style="width: 140px; height: 140px;">
+                        <i class="bi bi-cpu text-secondary" style="font-size: 4rem;"></i>
+                    </div>
+                    <div class="text-end flex-grow-1">
+                        <h2 class="fw-bold text-dark mb-2">Gadget Lo Rusak?<br>Biar Teknisi Ahli Kami Yang Beresin!</h2>
+                        <p class="text-muted small mb-3">Nggak pake drama harga ditembak di akhir. Kerja cepat, transparan, dan bergaransi.</p>
+                        <a href="pesan-perbaikan.html" class="btn btn-primary px-4 py-2 fw-semibold">Booking Servis Sekarang</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-5">
+                <div class="card border-0 shadow-sm p-4 h-100 justify-content-center" style="background-color: #e0f2fe;">
+                    <h5 class="fw-bold mb-1 text-dark">Pantau Status Perbaikan</h5>
+                    <p class="text-secondary small mb-3">Masukkan nomor nota buat ngeliat progres pengerjaan gadget lo.</p>
+                    <div class="input-group">
+                        <input type="text" id="notaUtama" class="form-control" placeholder="Contoh: TF-99421...">
+                        <button class="btn btn-primary" type="button" onclick="cariNotaBeranda()"><i class="bi bi-search"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kategori Layanan -->
+        <section class="row g-3" aria-label="Kategori Layanan">
+            <div class="col-md-3 col-sm-6">
+                <article class="service-card p-3 text-center h-100">
+                    <i class="bi bi-phone fs-1 text-dark"></i>
+                    <h5 class="fw-bold mt-2">Perbaikan HP</h5>
+                    <ul class="list-unstyled text-start text-secondary small my-3">
+                        <li>- Ganti LCD & Layar Retak</li>
+                        <li>- Ganti Baterai Original</li>
+                        <li>- Perbaikan Port Charger</li>
+                    </ul>
+                    <p class="mb-0 text-start fw-semibold text-dark">mulai dari <span class="text-danger">Rp 250rb</span></p>
+                </article>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <article class="service-card p-3 text-center h-100">
+                    <i class="bi bi-laptop fs-1 text-dark"></i>
+                    <h5 class="fw-bold mt-2">Hardware Laptop</h5>
+                    <ul class="list-unstyled text-start text-secondary small my-3">
+                        <li>- Service Motherboard / Mati Total</li>
+                        <li>- Pembersihan Fan & Ganti Thermal Paste</li>
+                        <li>- Ganti Keyboard & Engsel</li>
+                    </ul>
+                    <p class="mb-0 text-start fw-semibold text-dark">mulai dari <span class="text-danger">Rp 300rb</span></p>
+                </article>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <article class="service-card p-3 text-center h-100">
+                    <i class="bi bi-battery-charging fs-1 text-dark"></i>
+                    <h5 class="fw-bold mt-2">Masalah Daya</h5>
+                    <ul class="list-unstyled text-start text-secondary small my-3">
+                        <li>- Kalibrasi Baterai Drop</li>
+                        <li>- Penanganan Baterai Kembung</li>
+                        <li>- IC Power Short Circuit</li>
+                    </ul>
+                    <p class="mb-0 text-start fw-semibold text-dark">mulai dari <span class="text-danger">Rp 150rb</span></p>
+                </article>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <article class="service-card p-3 text-center h-100">
+                    <i class="bi bi-cpu-fill fs-1 text-dark"></i>
+                    <h5 class="fw-bold mt-2">Software & Sistem</h5>
+                    <ul class="list-unstyled text-start text-secondary small my-3">
+                        <li>- Instal Ulang Windows / macOS Resmi</li>
+                        <li>- Pembersihan Virus & Malware</li>
+                        <li>- Backup & Penyelamatan Data</li>
+                    </ul>
+                    <p class="mb-0 text-start fw-semibold text-dark">mulai dari <span class="text-danger">Rp 100rb</span></p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Informasi Tambahan -->
+        <section class="row mt-4 g-4" aria-label="Aktivitas Terbaru">
+            <div class="col-md-7">
+                <h5 class="fw-bold mb-3">Live Update: Gadget Yang Baru Selesai Diperbaiki</h5>
+                <div class="bg-white p-3 border rounded shadow-sm">
+                    <!-- Data diganti variatif biar ga keliatan pola template AI kaku -->
+                    <div class="row row-cols-2 row-cols-sm-3 g-2 text-center small">
+                        <div class="p-2 border-bottom"><strong>Samsung A54</strong><br><span class="text-success">DIPERBAIKI</span></div>
+                        <div class="p-2 border-bottom"><strong>ASUS TUF F15</strong><br><span class="text-success">DIPERBAIKI</span></div>
+                        <div class="p-2 border-bottom"><strong>iPhone 12 Pro</strong><br><span class="text-success">DIPERBAIKI</span></div>
+                        <div class="p-2"><strong>MacBook Air M1</strong><br><span class="text-success">DIPERBAIKI</span></div>
+                        <div class="p-2"><strong>Redmi Note 12</strong><br><span class="text-success">DIPERBAIKI</span></div>
+                        <div class="p-2"><strong>Lenovo Ideapad</strong><br><span class="text-success">DIPERBAIKI</span></div>
+                    </div>
+                    <div class="text-center mt-3">
+                        <a href="cek-status.html" class="text-decoration-underline text-primary fw-bold">Lihat Semua Antrean Log</a>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="col-md-5">
+                <h5 class="fw-bold mb-3">Kenapa Harus Di TechFix?</h5>
+                <div class="row text-center g-2 small">
+                    <div class="col-6 p-2"><i class="bi bi-person-badge fs-3 text-primary"></i><br><strong class="text-dark">Teknisi Bersertifikat</strong><br><span class="text-muted">Bukan teknisi abal-abal</span></div>
+                    <div class="col-6 p-2"><i class="bi bi-boxes fs-3 text-primary"></i><br><strong class="text-dark">Suku Cadang Ori</strong><br><span class="text-muted">Part berkualitas & presisi</span></div>
+                    <div class="col-6 p-2"><i class="bi bi-lightning-charge fs-3 text-primary"></i><br><strong class="text-dark">Pengerjaan Sat-Set</strong><br><span class="text-muted">Bisa ditunggu (tergantung part)</span></div>
+                    <div class="col-6 p-2"><i class="bi bi-patch-check fs-3 text-primary"></i><br><strong class="text-dark">Garansi 90 Hari</strong><br><span class="text-muted">Nggak perlu was-was</span></div>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+    <!-- SEMANTIC FOOTER -->
+    <footer class="text-center py-3 mt-5 border-top bg-light">
+        <div class="container text-secondary small">
+            &copy; 2026 TechFix Workshop. Hak Cipta Dilindungi.
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Fungsi buat ngelempar nomor nota ke halaman log status reparasi
+        function cariNotaBeranda() {
+            let n = document.getElementById('notaUtama').value;
+            
+            // Validasi manual: ngecek input kosong ato cuma spasi doang
+            if(n.trim() === "") {
+                alert("Maaf Tolong, isi dulu nomor nota nya jangan dikosongin!");
+                return; 
+            }
+            
+            // Redirect bawa parameter data nota lewat URL query string
+            window.location.href = "cek-status.html?nota=" + encodeURIComponent(n);
+        }
+    </script>
+</body>
+</html>

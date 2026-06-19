@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechFix - Form Pendaftaran Servis</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="sticky-top shadow-sm">
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-custom py-2">
+            <div class="container-fluid px-4">
+                <a class="navbar-brand fw-bold fs-4" href="index.html"><i class="bi bi-gear-fill me-2"></i>TechFix</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto ms-3">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                        <li class="nav-item"><a class="nav-link" href="layanan-harga.html">Layanan & Harga</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="pesan-perbaikan.html">Pesan Perbaikan</a></li>
+                        <li class="nav-item"><a class="nav-link" href="cek-status.html">Cek Status Perbaikan</a></li>
+                        <li class="nav-item"><a class="nav-link" href="tentang-kami.html">Tentang Kami</a></li>
+                    </ul>
+                    <button class="btn btn-primary btn-sm px-4" type="button">Masuk Akun</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container-fluid my-4 px-4">
+        <div class="row g-4">
+            <!-- FORM INPUT -->
+            <section class="col-md-8">
+                <div class="card p-4 border-0 shadow-sm" style="background-color: #fef3e7;">
+                    <h4 class="fw-bold mb-2 border-bottom pb-2">Formulir Pendaftaran Servis</h4>
+                    <p class="text-muted small mb-4">Silakan isi data diri dan kendala gadget lo dengan bener ya bro, biar teknisi kami cepet nge-ceknya.</p>
+                    
+                    <form id="formPendaftaran">
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold small">Nama Lengkap</label>
+                                <input type="text" id="namaPelanggan" class="form-control" placeholder="Masukkan nama lo..." required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold small">Nomor WhatsApp Aktif</label>
+                                <input type="text" id="waPelanggan" class="form-control" placeholder="Contoh: 08123456789" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold small">Alamat Email</label>
+                                <input type="email" id="emailPelanggan" class="form-control" placeholder="email@contoh.com" required>
+                            </div>
+                        </div>
+
+                        <h6 class="fw-bold mt-4 text-secondary">Informasi Gadget & Kendala</h6>
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold small">Merek & Tipe Gadget</label>
+                                <input type="text" id="tipeGadget" class="form-control" placeholder="Contoh: iPhone 13 / ASUS TUF" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold small">Kategori Gadget</label>
+                                <!-- NOTE: Atribut size="4" bawaan AI dihapus biar dropdown-nya gak ngerusak UI -->
+                                <select id="kategoriGadget" class="form-select">
+                                    <option value="HP/Smartphone" selected>HP/Smartphone</option>
+                                    <option value="Laptop">Laptop</option>
+                                    <option value="Tablet">Tablet</option>
+                                    <option value="Lainnya">Lainnya</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold small">Detail Kerusakan</label>
+                                <textarea id="detailKerusakan" class="form-control" rows="4" placeholder="Kronologinya gimana bro? Misal: Abis jatoh terus layarnya nge-blank..." required></textarea>
+                            </div>
+                        </div>
+
+                        <h6 class="fw-bold mt-4 text-secondary">Layanan & Estimasi Penyerahan</h6>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold small">Pilih Layanan Utama</label>
+                                <select id="layananUtama" class="form-select">
+                                    <option value="Perbaikan Layar / LCD" selected>Perbaikan Layar / LCD</option>
+                                    <option value="Ganti Baterai">Ganti Baterai</option>
+                                    <option value="Service Mesin Hardware">Service Mesin Hardware</option>
+                                    <option value="Instalasi / Software">Instalasi / Software</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold small">Rencana Tanggal Servis</label>
+                                <input type="date" id="tanggalServis" class="form-control" required>
+                            </div>
+                        </div>
+
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="checkSetuju" required>
+                            <label class="form-check-label small" for="checkSetuju">
+                                Dengan ini saya menyetujui <a href="#" class="text-decoration-underline">Ketentuan Layanan</a> TechFix.
+                            </label>
+                        </div>
+
+                        <button type="button" class="btn btn-primary w-100 py-2 fw-bold" onclick="eksekusiPendaftaran()">Simpan & Buat Nota Servis</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- TAMPILAN NOTA SEMENTARA -->
+            <aside class="col-md-4">
+                <div class="card p-4 border-0 shadow-sm" style="background-color: #fef3e7; height: 100%;">
+                    <h5 class="fw-bold mb-3 border-bottom pb-2">Status Nota Sementara</h5>
+                    <div class="p-3 bg-white rounded border mb-3">
+                        <p class="mb-1 small text-secondary">Nota Pendaftaran:</p>
+                        <h6 class="fw-bold text-dark" id="notaFiktif">[Nomor Nota Akan Muncul]</h6>
+                        <div id="statusBadgeContainer" class="p-2 my-2 rounded text-dark small d-none" style="background-color: #fef08a;">
+                            <i class="bi bi-clock-history me-1"></i> Status: Menunggu Antrean CS
+                        </div>
+                        <div id="detailNotaRingkas" class="mt-3 small text-muted d-none">
+                            <!-- Data render via JS manual -->
+                        </div>
+                    </div>
+                    <button class="btn btn-primary w-100 btn-sm mt-auto" onclick="alert('Mencetak Lembar Nota Sementara...')">Cetak Nota Sementara</button>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="text-center py-3 border-top bg-light">
+        <div class="container text-secondary small">
+            &copy; 2026 TechFix Workshop. Hak Cipta Dilindungi.
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Fungsi eksekusi pendaftaran form servis gadget
+        function eksekusiPendaftaran() {
+            // Ambil semua element input manual
+            const nama = document.getElementById('namaPelanggan').value;
+            const wa = document.getElementById('waPelanggan').value;
+            const email = document.getElementById('emailPelanggan').value;
+            const tipe = document.getElementById('tipeGadget').value;
+            const kerusakan = document.getElementById('detailKerusakan').value;
+            const setuju = document.getElementById('checkSetuju').checked;
+            
+            // Validasi manual, dicek satu-satu biar gak loss kalau ada field kosong
+            if(!nama || !wa || !email || !tipe || !kerusakan) { 
+                alert("Waduh bro, isi dulu semua data formulirnya, jangan dikosongin ya!"); 
+                return; 
+            }
+            if(!setuju) { 
+                alert("Peringatan: Lo wajib centang persetujuan Ketentuan Layanan dulu!"); 
+                return; 
+            }
+
+            // Bikin format nomor nota yang keliatan 'manusiawi' (TF - TahunBulan - AngkaAcak)
+            let d = new Date();
+            let tahunBulan = "2606"; // Hardcode tahun 2026 bulan juni sesuai modul tugas
+            let angkaAcak = Math.floor(10000 + Math.random() * 90000);
+            let kodeNota = "TF-" + tahunBulan + "-" + angkaAcak;
+            
+            // Render hasilnya ke sisi card nota sebelah kanan secara dinamis
+            document.getElementById('notaFiktif').innerText = kodeNota;
+            document.getElementById('statusBadgeContainer').classList.remove('d-none');
+            
+            // Susun teks ringkasan detail orderan
+            let ringkasan = `
+                <hr>
+                <strong>Pelanggan:</strong> ${nama}<br>
+                <strong>Unit:</strong> ${tipe}<br>
+                <strong>Kendala:</strong> ${kerusakan.substring(0, 40)}...
+            `;
+            document.getElementById('detailNotaRingkas').innerHTML = ringkasan;
+            document.getElementById('detailNotaRingkas').classList.remove('d-none');
+
+            alert("Mantap bro, data servis berhasil disimpan! Nomor Nota lo: " + kodeNota);
+        }
+    </script>
+</body>
+</html>

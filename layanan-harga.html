@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechFix - Daftar Layanan & Estimasi Harga</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="sticky-top shadow-sm">
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-custom py-2">
+            <div class="container-fluid px-4">
+                <a class="navbar-brand fw-bold fs-4" href="index.html"><i class="bi bi-gear-fill me-2"></i>TechFix</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto ms-3">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="layanan-harga.html">Layanan & Harga</a></li>
+                        <li class="nav-item"><a class="nav-link" href="pesan-perbaikan.html">Pesan Perbaikan</a></li>
+                        <li class="nav-item"><a class="nav-link" href="cek-status.html">Cek Status Perbaikan</a></li>
+                        <li class="nav-item"><a class="nav-link" href="tentang-kami.html">Tentang Kami</a></li>
+                    </ul>
+                    <button class="btn btn-primary btn-sm px-4" type="button">Masuk Akun</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container py-5">
+        <header class="text-center mb-5">
+            <h2 class="fw-bold text-dark">Daftar Layanan & Estimasi Biaya</h2>
+            <p class="text-secondary">Nggak usah takut ditembak harga. Semua estimasi biaya transparan, jujur, dan bergaransi resmi dari workshop TechFix.</p>
+        </header>
+
+        <!-- KATALOG HARGA -->
+        <section class="row g-4" aria-label="Katalog Harga">
+            <!-- Smartphone -->
+            <div class="col-md-4">
+                <article class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center p-4">
+                        <i class="bi bi-phone text-primary fs-1 mb-3"></i>
+                        <h4 class="card-title fw-bold">HP / Smartphone</h4>
+                        <p class="card-text text-muted small">Solusi segala jenis kerusakan Android & iOS, dari ganti kaca retak sampai hilang sinyal.</p>
+                        <hr>
+                        <ul class="list-unstyled text-start my-4 px-2 small">
+                            <li class="mb-2 d-flex justify-content-between"><span>Ganti LCD Screen (OLED/IPS)</span> <strong class="text-danger">Rp 350.000+</strong></li>
+                            <li class="mb-2 d-flex justify-content-between"><span>Ganti Baterai Original</span> <strong class="text-danger">Rp 250.000+</strong></li>
+                            <li class="mb-2 d-flex justify-content-between"><span>Konektor Casan / Mic Rusak</span> <strong class="text-danger">Rp 150.000+</strong></li>
+                        </ul>
+                        <button class="btn btn-outline-primary w-100 fw-semibold" onclick="pilihLayanan('Smartphone')">Pilih Layanan Ini</button>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Laptop -->
+            <div class="col-md-4">
+                <article class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center p-4">
+                        <i class="bi bi-laptop text-primary fs-1 mb-3"></i>
+                        <h4 class="card-title fw-bold">Laptop & MacBook</h4>
+                        <p class="card-text text-muted small">Benerin urusan mesin internal hardware, ganti engsel jebol, upgrade komponen, maupun overheat.</p>
+                        <hr>
+                        <ul class="list-unstyled text-start my-4 px-2 small">
+                            <li class="mb-2 d-flex justify-content-between"><span>Servis Motherboard (Mati Total)</span> <strong class="text-danger">Rp 600.000+</strong></li>
+                            <li class="mb-2 d-flex justify-content-between"><span>Ganti Keyboard (Semua Seri)</span> <strong class="text-danger">Rp 300.000+</strong></li>
+                            <li class="mb-2 d-flex justify-content-between"><span>Ganti Baterai Laptop Tanam</span> <strong class="text-danger">Rp 450.000+</strong></li>
+                        </ul>
+                        <button class="btn btn-outline-primary w-100 fw-semibold" onclick="pilihLayanan('Laptop')">Pilih Layanan Ini</button>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Software -->
+            <div class="col-md-4">
+                <article class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center p-4">
+                        <i class="bi bi-cpu-fill text-primary fs-1 mb-3"></i>
+                        <h4 class="card-title fw-bold">Software & Sistem</h4>
+                        <p class="card-text text-muted small">Optimasi gadget lemot, instalasi OS resmi bebas bajakan, bersihin virus, dan recovery data hilang.</p>
+                        <hr>
+                        <ul class="list-unstyled text-start my-4 px-2 small">
+                            <li class="mb-2 d-flex justify-content-between"><span>Instal Ulang OS (Win/macOS)</span> <strong class="text-danger">Rp 150.000</strong></li>
+                            <li class="mb-2 d-flex justify-content-between"><span>Cleaning Virus & Bloatware</span> <strong class="text-danger">Rp 100.000</strong></li>
+                            <li class="mb-2 d-flex justify-content-between"><span>Penyelamatan Data Corrupt</span> <strong class="text-danger">Rp 300.000+</strong></li>
+                        </ul>
+                        <button class="btn btn-outline-primary w-100 fw-semibold" onclick="pilihLayanan('Software')">Pilih Layanan Ini</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- BANNER PROMO / INFORMASI TAMBAHAN -->
+        <aside class="mt-5 p-4 bg-white border rounded shadow-sm">
+            <div class="row align-items-center text-center text-md-start">
+                <div class="col-md-9 mb-3 mb-md-0">
+                    <h5 class="fw-bold mb-1"><i class="bi bi-shield-check text-success me-2"></i>Tenang, Semua Layanan Dilindungi Garansi 90 Hari!</h5>
+                    <p class="text-muted small mb-0">Khusus pengerjaan hardware, kalau ada kendala sejenis dalam waktu 3 bulan, bawa balik ke workshop kita cek ulang gratis tanpa biaya tambahan sepeser pun.</p>
+                </div>
+                <div class="col-md-3 text-md-end">
+                    <a href="pesan-perbaikan.html" class="btn btn-success px-4 py-2 fw-bold">Konsultasi Sekarang</a>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <footer class="text-center py-3 border-top bg-light">
+        <div class="container text-secondary small">
+            &copy; 2026 TechFix Workshop. Hak Cipta Dilindungi.
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // NOTE: Fungsi buat ngelempar parameter kategori ke halaman pemesanan servis
+        function pilihLayanan(kategori) {
+            console.log("User milih kategori layanan: " + kategori);
+            alert("Sipp! Kategori " + kategori + " dipilih. Sekarang lo bakal dialihkan ke form pendaftaran servis ya.");
+            window.location.href = "pesan-perbaikan.html";
+        }
+    </script>
+</body>
+</html>
